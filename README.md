@@ -1,5 +1,7 @@
 # Les Délices de Mich — site vitrine
 
+Site en ligne : https://yannick21-rgb.github.io/les-delices-de-mich/
+
 Site simple, rapide et animé pour présenter les chips et snacks de la boutique.
 Aucun framework : HTML, CSS et JavaScript vanille. Le panier fonctionne dans le navigateur, et la commande est envoyée directement sur WhatsApp.
 
