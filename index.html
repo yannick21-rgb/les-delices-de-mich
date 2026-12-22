@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Délices de Mich — Chips &amp; snacks pour fêtes</title>
+  <meta name="description" content="Chips de banane, petits cailloux et autres croustillants faits maison pour vos fêtes, anniversaires et retrouvailles. Commandez sur WhatsApp.">
+  <meta name="theme-color" content="#2E1065">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#produits">Aller au contenu</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-bag" viewBox="0 0 24 24">
+      <path d="M5.5 8.5h13l-1.1 12.1a2 2 0 0 1-2 1.9H8.6a2 2 0 0 1-2-1.9L5.5 8.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8.5 10V7.2a4 4 0 0 1 8 0v2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m4.5 12.5 5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <path d="M7.3 3.5 9 7.2c.3.6.2 1.3-.2 1.8l-1 1.2a14 14 0 0 0 6.3 6.3l1.2-1c.5-.4 1.2-.5 1.8-.2l3.7 1.7a1.8 1.8 0 0 1 1 1.8c-.8 1.6-2.4 2.9-4.1 3.5-1.4.5-2.9.2-4.1-.9L8 16.9c-.7-.7-1.4-1.4-1.9-2.3-.9-1.6-1.2-3-.7-4.4.3-.8.9-1.4 1.7-1.8l2.1-.7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M12 21s7-5.9 7-11a7 7 0 1 0-14 0c0 5.1 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="M12 2.5c.7 5.1 3.4 7.8 8.5 8.5-5.1.7-7.8 3.4-8.5 8.5-.7-5.1-3.4-7.8-8.5-8.5 5.1-.7 7.8-3.4 8.5-8.5Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 10.5V17M12 7.2v.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+      <path d="M17.5 14.3c-.3.2-1.7.8-2.4.9-.5.1-1 .1-1.4-.1-.5-.2-1.1-.4-1.6-.8-3.4-1.5-5.6-4.8-5.8-5-.2-.2-.9-.7-1.3-.9-.2-.2-.5-.3-.7-.2-.2.2-.8 1-.9 1.3-.1.2-.1.5 0 .7.2.4.9 1.4 1.9 2.3 1.3 1.2 2.4 1.5 2.8 1.7.4.2.7.1 1-.2l1.4-1.6c.2-.2.5-.3.7-.1.2.2.8 1 .9 1.3.1.2.1.5 0 .7Z" fill="currentColor"/>
+      <path d="M12.05 2.6c-5.2 0-9.4 4.2-9.4 9.4 0 1.7.4 3.3 1.2 4.7l-.2 1 2-.7c1 .7 2.2 1.1 3.4 1.1 5.2 0 9.4-4.2 9.4-9.4 0-2.5-1-4.8-2.9-6.6Z" fill="none" stroke="currentColor" stroke-width=".8" opacity=".35"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Les Délices de Mich, retour au début">
+        <span class="brand__mark" aria-hidden="true">
+          <svg class="icon"><use href="#icon-bag"></use></svg>
+        </span>
+        <span class="brand__text">
+          <strong>Les Délices de Mich</strong>
+          <small>Snacks pour fêtes</small>
+          <span class="brand__short">Mich</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#produits">Produits</a>
+        <a href="#formules">Formules fête</a>
+        <a href="#histoire">Notre histoire</a>
+        <a href="#commande">Commande</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="cartBtn" type="button" aria-label="Ouvrir le panier">
+          <svg class="icon" aria-hidden="true"><use href="#icon-bag"></use></svg>
+          <span class="cart-btn__label">Panier</span>
+          <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" inert>
+      <nav aria-label="Navigation mobile">
+        <a href="#produits">Produits</a>
+        <a href="#formules">Formules fête</a>
+        <a href="#histoire">Notre histoire</a>
+        <a href="#commande">Commande</a>
+      </nav>
+      <a class="btn btn--primary btn--full" href="#commande">Commander</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Snacks artisanaux pour fêtes &amp; événements</p>
+          <h1 id="hero-title">Des chips croustillantes qui font <em>craquer</em> l’ambiance.</h1>
+          <p class="hero__text">Chips de banane, petits cailloux et recettes généreuses, préparées à la main pour vos anniversaires, mariages et retrouvailles. Des snacks savoureux, prêts à partager.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#produits">
+              Voir les snacks
+              <svg class="icon icon--arrow" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+            </a>
+            <a class="btn btn--ghost" href="#commande">Commander</a>
+          </div>
+          <ul class="hero__points">
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> Fait maison</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> Portions généreuses</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg> Livraison possible</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero-stage" id="heroStage">
+            <div class="hero-card">
+              <div class="hero-card__top">
+                <span class="pill-gold">✦ Fait main</span>
+                <span class="hero-card__price">À partir de<br>2 000 FCFA</span>
+              </div>
+              <div class="hero-card__art">
+                <span class="hero-sun" aria-hidden="true"></span>
+                <img class="hero-art" src="assets/images/hero-banana.webp" alt="Un bol de chips de banane entouré de bananes fraîches" width="1600" height="799">
+                <div class="float-card float-card--a">
+                  <span class="float-card__icon" aria-hidden="true">
+                    <svg class="icon"><use href="#icon-spark"></use></svg>
+                  </span>
+                  <span><strong>Petits cailloux</strong><small>2 000 FCFA</small></span>
+                </div>
+                <div class="float-card float-card--b">
+                  <span class="float-card__icon" aria-hidden="true">
+                    <svg class="icon"><use href="#icon-spark"></use></svg>
+                  </span>
+                  <span><strong>Mélange festif</strong><small>3 500 FCFA</small></span>
+                </div>
+              </div>
+              <div class="hero-card__bottom">
+                <div class="hero-card__product">
+                  <strong>Chips de banane</strong>
+                  <span>Sachet 250 g · Recette signature</span>
+                </div>
+                <div class="hero-card__amount">2 500<span>FCFA</span></div>
+              </div>
+            </div>
+          </div>
+          <span class="spark spark--1" aria-hidden="true">✦</span>
+          <span class="spark spark--2" aria-hidden="true">✦</span>
+          <span class="spark spark--3" aria-hidden="true">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="Chips de banane, petits cailloux, chips patate douce, chips maïs, chips plantain et mélange festif">
+      <div class="marquee__track">
+        <ul class="marquee__group">
+          <li>Chips de banane</li><li aria-hidden="true">✦</li>
+          <li>Petits cailloux</li><li aria-hidden="true">✦</li>
+          <li>Chips patate douce</li><li aria-hidden="true">✦</li>
+          <li>Chips maïs</li><li aria-hidden="true">✦</li>
+          <li>Chips plantain</li><li aria-hidden="true">✦</li>
+          <li>Mélange festif</li><li aria-hidden="true">✦</li>
+        </ul>
+        <ul class="marquee__group" aria-hidden="true">
+          <li>Chips de banane</li><li aria-hidden="true">✦</li>
+          <li>Petits cailloux</li><li aria-hidden="true">✦</li>
+          <li>Chips patate douce</li><li aria-hidden="true">✦</li>
+          <li>Chips maïs</li><li aria-hidden="true">✦</li>
+          <li>Chips plantain</li><li aria-hidden="true">✦</li>
+          <li>Mélange festif</li><li aria-hidden="true">✦</li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="section products" id="produits" aria-labelledby="products-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="eyebrow eyebrow--dark">La carte</p>
+            <h2 id="products-title">Des snacks pour grignoter, <em>et pour festonner.</em></h2>
+          </div>
+          <p class="section__intro">Chaque recette est préparée en petites quantités, avec des ingrédients choisis. Une croustillance qui tient jusqu’au dernier bouché.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filtrer les snacks">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Tous</button>
+          <button class="filter" type="button" data-filter="banane" aria-pressed="false">Banane</button>
+          <button class="filter" type="button" data-filter="cailloux" aria-pressed="false">Cailloux</button>
+          <button class="filter" type="button" data-filter="chips" aria-pressed="false">Chips</button>
+          <button class="filter" type="button" data-filter="mélange" aria-pressed="false">Mélange</button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <article class="product-card reveal" data-category="banane">
+            <div class="product-card__media product-card__media--banane">
+              <img class="product-art" src="assets/images/banana-chips.webp" alt="Chips de banane dorées et croustillantes" width="1200" height="900" loading="lazy">
+              <span class="tag">Banane</span>
+              <span class="tag tag--gold">Recette signature</span>
+              <span class="weight">250 g</span>
+            </div>
+            <div class="product-card__body">
+              <h3>Chips de banane</h3>
+              <p>Des fines lamelles de banane bien mûres, dorées à la perfection. Croustillantes, naturelles, idéales pour grignoter en compagnie.</p>
+              <div class="product-card__foot">
+                <div class="price">2 500 <span>FCFA</span><small>Sachet 250 g</small></div>
+                <button class="add-btn" type="button" data-product="chips-banane" aria-label="Ajouter Chips de banane au panier">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="cailloux">
+            <div class="product-card__media product-card__media--cailloux">
+              <img class="product-art" src="assets/images/petits-cailloux.webp" alt="Petits cailloux dorés et croustillants" width="1200" height="900" loading="lazy">
+              <span class="tag">Cailloux</span>
+              <span class="weight">200 g</span>
+            </div>
+            <div class="product-card__body">
+              <h3>Petits cailloux</h3>
+              <p>De petites bouchées dorées et croustillantes, moelleuses à l’intérieur. Le snack qui passe un peu partant.</p>
+              <div class="product-card__foot">
+                <div class="price">2 000 <span>FCFA</span><small>Sachet 200 g</small></div>
+                <button class="add-btn" type="button" data-product="petits-cailloux" aria-label="Ajouter Petits cailloux au panier">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="chips">
+            <div class="product-card__media product-card__media--patate">
+              <img class="product-art" src="assets/images/patate-douce.webp" alt="Chips de patate douce dorées" width="1200" height="1041" loading="lazy">
+              <span class="tag">Chips</span>
+              <span class="weight">250 g</span>
+            </div>
+            <div class="product-card__body">
+              <h3>Chips patate douce</h3>
+              <p>Des tronçons de patate douce rôtis jusqu’à être dorés et savoureux. Un goût doux, une texture bien croustillante.</p>
+              <div class="product-card__foot">
+                <div class="price">2 500 <span>FCFA</span><small>Sachet 250 g</small></div>
+                <button class="add-btn" type="button" data-product="patate-douce" aria-label="Ajouter Chips patate douce au panier">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="chips">
+            <div class="product-card__media product-card__media--mais">
+              <img class="product-art" src="assets/images/chips-mais.webp" alt="Chips de maïs jaunes et croustillantes" width="1200" height="900" loading="lazy">
+              <span class="tag">Chips</span>
+              <span class="weight">200 g</span>
+            </div>
+            <div class="product-card__body">
+              <h3>Chips maïs</h3>
+              <p>Des grains de maïs dorés, légers et croustillants. Le classique qui marche toujours, en petite ou en grande partie.</p>
+              <div class="product-card__foot">
+                <div class="price">2 000 <span>FCFA</span><small>Sachet 200 g</small></div>
+                <button class="add-btn" type="button" data-product="chips-mais" aria-label="Ajouter Chips maïs au panier">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="chips">
+            <div class="product-card__media product-card__media--plantain">
+              <img class="product-art" src="assets/images/chips-plantain.webp" alt="Chips de plantain dorées" width="1100" height="1044" loading="lazy">
+              <span class="tag">Chips</span>
+              <span class="weight">250 g</span>
+            </div>
+            <div class="product-card__body">
+              <h3>Chips plantain</h3>
+              <p>Des tranches de plantain bien dorées, pleines de goût. Le croustillant de la maison, à déguster chaud.</p>
+              <div class="product-card__foot">
+                <div class="price">2 500 <span>FCFA</span><small>Sachet 250 g</small></div>
+                <button class="add-btn" type="button" data-product="chips-plantain" aria-label="Ajouter Chips plantain au panier">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card reveal" data-category="mélange">
+            <div class="product-card__media product-card__media--melange">
+              <img class="product-art" src="assets/images/melange.webp" alt="Mélange festif de chips de banane, petits cailloux et chips de maïs" width="1400" height="2494" loading="lazy">
+              <span class="tag">Mélange</span>
+              <span class="tag tag--gold">Pack festif</span>
+              <span class="weight">500 g</span>
+            </div>
+            <div class="product-card__body">
+              <h3>Mélange festif</h3>
+              <p>Le meilleur de la maison réuni dans un seul sachet : banane, cailloux et chips. Un mélange généreux pour les grandes occasions.</p>
+              <div class="product-card__foot">
+                <div class="price">3 500 <span>FCFA</span><small>Sachet 500 g</small></div>
+                <button class="add-btn" type="button" data-product="melange" aria-label="Ajouter Mélange festif au panier">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="products__note reveal">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-info"></use></svg>
+          <span>Prix indicatifs pour un sachet. Pour une grande fête, découvrez nos formules ou écrivez-nous : on prépare les quantités.</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section formulas" id="formules" aria-labelledby="formules-title">
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <div>
+            <p class="eyebrow eyebrow--dark">Formules fête</p>
+            <h2 id="formules-title">Plus de snacks, <em>moins de stress.</em></h2>
+          </div>
+          <p class="section__intro">Vous comptez vos invités ? On prépare un pack adapté, avec les quantités et les bons snacks. Livraison ou retrait, comme vous préférez.</p>
+        </div>
+
+        <div class="plans">
+          <article class="plan reveal">
+            <div class="plan__head">
+              <span class="plan__name">Foyer</span>
+              <span class="plan__tag">Pour un apéro</span>
+            </div>
+            <h3>3 sachets</h3>
+            <p>Chips de banane, petits cailloux et chips maïs. Pour une petite tablée chaleureuse.</p>
+            <div class="plan__price">7 500 <span>FCFA</span></div>
+            <ul class="plan__list">
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"></use></svg> 3 sachets au choix</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"></use></svg> Livraison offerte</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"></use></svg> Confirmation rapide</li>
+            </ul>
+            <button class="btn btn--primary plan__btn" type="button" data-plan-message="Je souhaite la formule Foyer (3 sachets) pour 7 500 FCFA.">Commander ce pack</button>
+          </article>
+
+          <article class="plan plan--featured reveal">
+            <span class="plan__badge">Le pack festif</span>
+            <div class="plan__head">
+              <span class="plan__name">Fête</span>
+              <span class="plan__tag">Anniversaire &amp; rassemblement</span>
+            </div>
+            <h3>6 sachets</h3>
+            <p>Un mélange équilibré pour un bon nombre de convives. Des snacks qui durent tout le moment.</p>
+            <div class="plan__price">14 000 <span>FCFA</span></div>
+            <ul class="plan__list">
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"></use></svg> 6 sachets au choix</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"></use></svg> Livraison offerte</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"></use></svg> Emballage festif</li>
+            </ul>
+            <button class="btn btn--gold plan__btn" type="button" data-plan-message="Je souhaite la formule Fête (6 sachets) pour 14 000 FCFA.">Commander ce pack</button>
+          </article>
+
+          <article class="plan reveal">
+            <div class="plan__head">
+              <span class="plan__name">Grande fête</span>
+              <span class="plan__tag">Mariage &amp; grande soirée</span>
+            </div>
+            <h3>12 sachets</h3>
+            <p>Pour les grandes occasions : beaucoup de gourmandise, des portions réfléchies et une équipe prête à aider.</p>
+            <div class="plan__price">26 000 <span>FCFA</span></div>
+            <ul class="plan__list">
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"></use></svg> 12 sachets au choix</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"></use></svg> Devis personnalisé</li>
+              <li><svg class="icon icon--sm" aria-hidden="true"><use href="#icon-check"></use></svg> Conseil sur les quantités</li>
+            </ul>
+            <button class="btn btn--ghost plan__btn" type="button" data-plan-message="Je prépare une grande fête et je souhaite un devis pour 12 sachets.">Parler de la fête</button>
+          </article>
+        </div>
+
+        <p class="plans__note reveal">Les prix sont indicatifs et peuvent varier selon la saison et les quantités. Nous confirmons chaque commande sur WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="section story" id="histoire" aria-labelledby="story-title">
+      <div class="container story__inner">
+        <div class="story__visual reveal">
+          <div class="story-card">
+            <span class="story-sticker">Fait à la main</span>
+            <img class="story-art" src="assets/images/histoire.webp" alt="Bananes crues et chips de banane frites dans l’huile de coco" width="1400" height="1050" loading="lazy">
+          </div>
+          <div class="story-float">
+            <strong>Depuis toujours</strong>
+            <span>pour la fête.</span>
+          </div>
+        </div>
+
+        <div class="story__content reveal">
+          <p class="eyebrow eyebrow--dark">Notre histoire</p>
+          <h2 id="story-title">Une envie simple : <em>du bon snack, fait à la main.</em></h2>
+          <p>Les Délices de Mich est née d’une envie simple : offrir à ceux qu’on aime des snacks croustillants, faits avec soin et sans détour. Ce que nous servons, nous l’aurons nous-mêmes à la bouche : des ingrédients choisis, une cuisson maîtrisée, des portions généreuses.</p>
+          <p>Aujourd’hui, nous préparons chaque recette en petite quantité, pour que la croustillance reste intacte et que chaque sachet ait le goût de la maison. Parce qu’une fête réussie, c’est aussi un bon snack qui passe à la main.</p>
+
+          <ul class="values">
+            <li>
+              <span class="values__icon" aria-hidden="true"><svg class="icon"><use href="#icon-spark"></use></svg></span>
+              <div><strong>Fait maison</strong><p>Préparé en petites quantités, à la commande.</p></div>
+            </li>
+            <li>
+              <span class="values__icon" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+              <div><strong>Des ingrédients choisis</strong><p>Des fruits et légumes bien mûrs, sans détour.</p></div>
+            </li>
+            <li>
+              <span class="values__icon" aria-hidden="true"><svg class="icon"><use href="#icon-bag"></use></svg></span>
+              <div><strong>Portions généreuses</strong><p>Des quantités pensées pour partager, pas pour grignoter seul.</p></div>
+            </li>
+          </ul>
+
+          <p class="story__signature">— Mich, fondatrice</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section commande" id="commande" aria-labelledby="commande-title">
+      <div class="container">
+        <div class="commande__panel reveal">
+          <span class="commande__glow commande__glow--one" aria-hidden="true"></span>
+          <span class="commande__glow commande__glow--two" aria-hidden="true"></span>
+          <p class="eyebrow eyebrow--light">Commande</p>
+          <h2 id="commande-title">Préparez votre fête en quelques clics.</h2>
+          <p class="commande__lead">Ajoutez vos snacks au panier, indiquez vos infos et passez commande sur WhatsApp. On vous confirme rapidement les quantités et le délai.</p>
+
+          <ol class="steps">
+            <li>
+              <span class="steps__num">01</span>
+              <h3>Choisissez</h3>
+              <p>Parcourez la carte et ajoutez vos snacks au panier.</p>
+            </li>
+            <li>
+              <span class="steps__num">02</span>
+              <h3>Confirmez</h3>
+              <p>Indiquez votre nom, téléphone et adresse ou retrait.</p>
+            </li>
+            <li>
+              <span class="steps__num">03</span>
+              <h3>On prépare</h3>
+              <p>On prépare votre commande et on vous confirme le moment.</p>
+            </li>
+          </ol>
+
+          <div class="commande__actions">
+            <button class="btn btn--gold" id="openCartCta" type="button">
+              Voir mon panier
+              <svg class="icon" aria-hidden="true"><use href="#icon-bag"></use></svg>
+            </button>
+            <a class="btn btn--outline-light" href="tel:+2290167046660">Appeler</a>
+          </div>
+
+          <div class="commande__contact">
+            <div>
+              <span class="commande__contact-icon" aria-hidden="true"><svg class="icon"><use href="#icon-phone"></use></svg></span>
+              <span><small>Téléphone</small><strong>+229 01 67 04 66 60</strong></span>
+            </div>
+            <div>
+              <span class="commande__contact-icon" aria-hidden="true"><svg class="icon"><use href="#icon-pin"></use></svg></span>
+              <span><small>Localisation</small><strong>Cotonou, Bénin</strong></span>
+            </div>
+            <div>
+              <span class="commande__contact-icon" aria-hidden="true"><svg class="icon"><use href="#icon-clock"></use></svg></span>
+              <span><small>Horaires</small><strong>7h – 20h, tous les jours</strong></span>
+            </div>
+          </div>
+
+          <p class="commande__note">Commandes pour les grandes fêtes : mieux vaut nous prévenir 48 h à l’avance.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a class="brand brand--light" href="#top" aria-label="Les Délices de Mich, retour au début">
+          <span class="brand__mark" aria-hidden="true">
+            <svg class="icon"><use href="#icon-bag"></use></svg>
+          </span>
+          <span class="brand__text">
+            <strong>Les Délices de Mich</strong>
+            <small>Snacks pour fêtes</small>
+          </span>
+        </a>
+        <p>Des croustillants faits à la main pour rendre vos fêtes encore plus savoureuses. Fait à Cotonou, avec soin.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Boutique</h3>
+        <a href="#produits">Produits</a>
+        <a href="#formules">Formules fête</a>
+        <a href="#histoire">Notre histoire</a>
+        <a href="#commande">Commande</a>
+      </div>
+      <div class="footer__col">
+        <h3>Contact</h3>
+        <a href="tel:+2290167046660">+229 01 67 04 66 60</a>
+        <p>Cotonou, Bénin</p>
+        <p>7h – 20h, tous les jours</p>
+      </div>
+    </div>
+    <div class="container credits">
+      <details>
+        <summary>Crédits photos</summary>
+        <div class="credits__list">
+          <p>Les visuels des produits et de l’histoire sont de vraies photos, pas d’illustrations générées par IA.</p>
+          <ul>
+            <li><strong>Hero et chips de banane :</strong> « Banana Chips in a bowl with bananas in the background » par <a href="https://commons.wikimedia.org/wiki/User:Faiz_sayyed">Faiz sayyed</a>, <a href="https://commons.wikimedia.org/wiki/File:Banana_Chips_in_a_bowl_with_bananas_in_the_background.png">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</li>
+            <li><strong>Chips de banane (produit) :</strong> « Banana chips 04 » par <a href="https://commons.wikimedia.org/wiki/User:Vis_M">Vis M</a>, <a href="https://commons.wikimedia.org/wiki/File:Banana_chips_04.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+            <li><strong>Petits cailloux :</strong> « Bowl of chin-chin » par <a href="https://commons.wikimedia.org/wiki/User:Kaldari">Kaldari</a>, <a href="https://commons.wikimedia.org/wiki/File:Bowl_of_chin-chin.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</li>
+            <li><strong>Chips patate douce :</strong> « Sweet potato chips in Shandong, china » par <a href="https://commons.wikimedia.org/wiki/User:Cartonfox">Cartonfox</a>, <a href="https://commons.wikimedia.org/wiki/File:Sweet_potato_chips_in_Shandong,_china.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</li>
+            <li><strong>Chips maïs :</strong> « Corn chips close up » par <a href="https://commons.wikimedia.org/wiki/User:Leon_Brooks">Leon Brooks</a>, <a href="https://commons.wikimedia.org/wiki/File:Corn_chips_close_up.jpg">Wikimedia Commons</a>, domaine public.</li>
+            <li><strong>Chips plantain :</strong> « Plantain chips » par <a href="https://commons.wikimedia.org/wiki/User:SCEhardt">Scott Ehardt</a>, <a href="https://commons.wikimedia.org/wiki/File:Plantain_chips.jpg">Wikimedia Commons</a>, domaine public.</li>
+            <li><strong>Mélange festif :</strong> « Variety of Chips in Bowls » par <a href="https://www.pexels.com/@meggykadamaryanto/">Meggy Kadam Aryanto</a>, <a href="https://www.pexels.com/photo/variety-of-chips-in-bowls-13453369/">Pexels</a>, <a href="https://www.pexels.com/license/">Pexels License</a>.</li>
+            <li><strong>Histoire :</strong> « Banana Chips-Payyoli-Kerala-IMG 003 » par <a href="https://commons.wikimedia.org/wiki/User:VaisakhBabuThikkodi">VaisakhBabuThikkodi</a>, <a href="https://commons.wikimedia.org/wiki/File:Banana_Chips-Payyoli-Kerala-IMG_003.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+          </ul>
+          <p class="credits__fine">Les photos sont téléchargées et optimisées localement dans <code>assets/images/</code>. Merci aux photographes et aux communautés Wikimedia Commons / Pexels.</p>
+        </div>
+      </details>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 Les Délices de Mich. Tous droits réservés.</p>
+      <p>Fait avec ❤️ et beaucoup de croustillant.</p>
+    </div>
+  </footer>
+
+  <dialog class="cart-dialog" id="cartDialog" aria-labelledby="cartTitle">
+    <div class="cart__inner">
+      <div class="cart__head">
+        <div>
+          <p class="eyebrow eyebrow--dark">Votre panier</p>
+          <h2 id="cartTitle">Vos snacks</h2>
+        </div>
+        <button class="icon-btn" id="cartClose" type="button" aria-label="Fermer le panier">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+
+      <div class="cart__body">
+        <div class="cart__empty" id="cartEmpty">
+          <span class="cart__empty-icon" aria-hidden="true">
+            <svg class="icon"><use href="#icon-bag"></use></svg>
+          </span>
+          <h3>Votre panier est vide</h3>
+          <p>Choisissez vos croustillants et nous nous occupons du reste.</p>
+          <button class="btn btn--primary" id="emptyCartBtn" type="button">Découvrir les snacks</button>
+        </div>
+        <div class="cart__list" id="cartList" hidden></div>
+      </div>
+
+      <div class="cart__foot" id="cartFoot" hidden>
+        <form class="cart__form" id="checkoutForm">
+          <div class="cart__fields">
+            <div class="field">
+              <label for="cartName">Nom</label>
+              <input id="cartName" name="name" type="text" autocomplete="name" placeholder="Votre nom" required>
+            </div>
+            <div class="field">
+              <label for="cartPhone">Téléphone</label>
+              <input id="cartPhone" name="phone" type="tel" autocomplete="tel" placeholder="+229 01 67 04 66 60" required>
+            </div>
+            <div class="field field--full">
+              <label for="cartAddress">Adresse de livraison ou retrait</label>
+              <input id="cartAddress" name="address" type="text" autocomplete="street-address" placeholder="Quartier / retrait en boutique">
+            </div>
+          </div>
+
+          <div class="cart__total">
+            <span>Total</span>
+            <strong id="cartTotal">0 FCFA</strong>
+          </div>
+
+          <div class="cart__delivery" id="cartDelivery">
+            <p id="deliveryText">Il vous reste pour la livraison offerte</p>
+            <div class="progress" aria-hidden="true"><span id="deliveryBar"></span></div>
+          </div>
+
+          <button class="btn btn--gold btn--full" id="checkoutBtn" type="submit">Commander sur WhatsApp</button>
+          <button class="cart__clear" id="clearCart" type="button">Vider le panier</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast__icon" aria-hidden="true">
+      <svg class="icon"><use href="#icon-check"></use></svg>
+    </span>
+    <span id="toastText">Ajouté au panier</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
