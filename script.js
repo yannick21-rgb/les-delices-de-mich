@@ -117,11 +117,36 @@ document.documentElement.classList.add('js');
     `;
   }
 
+  // Synchronise les cartes produits et la barre panier.
+  function syncCards(count) {
+    $$('#productGrid .product-card__foot').forEach((foot) => {
+      let stepper = $('.qty', foot);
+      if (!stepper) {
+        stepper = document.createElement('div');
+        stepper.className = 'qty qty--card';
+        foot.append(stepper);
+      }
+      const add = $('[data-product]', foot);
+      const id = add.dataset.product;
+      const item = cart.items.find((entry) => entry.id === id);
+      add.hidden = Boolean(item);
+      stepper.hidden = !item;
+      stepper.innerHTML = item
+        ? `<button type="button" data-dec="${id}" aria-label="Retirer un sachet">−</button><span>${item.qty}</span><button type="button" data-inc="${id}" aria-label="Ajouter un sachet">+</button>`
+        : '';
+    });
+    $('#cartBar').hidden = count === 0;
+    $('#cartBarInfo').textContent = `${count} sachet${count > 1 ? 's' : ''} · ${money(cartTotalValue())}`;
+    document.body.classList.toggle('has-items', count > 0);
+  }
+
   function renderCart() {
     const count = cart.items.reduce((sum, item) => sum + item.qty, 0);
     const isEmpty = cart.items.length === 0;
 
     cartCount.textContent = String(count);
+    syncCards(count);
+    saveCart(); // aussi quand le panier est vidé
     cartEmpty.hidden = !isEmpty;
     cartList.hidden = isEmpty;
     cartFoot.hidden = isEmpty;
@@ -148,7 +173,6 @@ document.documentElement.classList.add('js');
     }
 
     cartDelivery.hidden = false;
-    saveCart();
   }
 
   function addToCart(id) {
@@ -279,20 +303,28 @@ document.documentElement.classList.add('js');
   /* ---------- Bouton d'ajout ---------- */
 
   $('#productGrid').addEventListener('click', (event) => {
-    const button = event.target.closest('[data-product]');
-    if (!button) return;
-
-    addToCart(button.dataset.product);
-
-    button.classList.add('is-added');
-    button.innerHTML = ICON_CHECK;
-
-    window.clearTimeout(button._addTimer);
-    button._addTimer = window.setTimeout(() => {
-      button.classList.remove('is-added');
-      button.innerHTML = ICON_PLUS;
-    }, 1400);
+    const add = event.target.closest('[data-product]');
+    const inc = event.target.closest('[data-inc]');
+    const dec = event.target.closest('[data-dec]');
+    if (add) addToCart(add.dataset.product);
+    else if (inc) changeQuantity(inc.dataset.inc, 1);
+    else if (dec) changeQuantity(dec.dataset.dec, -1);
   });
+
+  $('#cartBar').addEventListener('click', openCart);
+
+  // Estimation : un sachet de 250 g pour environ 5 invités.
+  const guests = $('#guests');
+  const sachets = () => Math.ceil(Math.min(1000, Math.max(1, Number(guests.value) || 1)) / 5);
+  const updateCalc = () => {
+    $('#calcResult').textContent = `Prévoyez environ ${sachets()} sachet${sachets() > 1 ? 's' : ''} de 250 g.`;
+  };
+  guests.addEventListener('input', updateCalc);
+  $('#calcBtn').addEventListener('click', () => {
+    const message = `Bonjour Les Délices de Mich ! J’attends ${guests.value} invités, je souhaite un devis pour environ ${sachets()} sachets.`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+  });
+  updateCalc();
 
   /* ---------- Filtres ---------- */
 
