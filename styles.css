@@ -1,5 +1,5 @@
 /* =========================================================
-   Les Délices de Mich — styles
+   Mich Sweet — styles
    Palette : violet (principal), doré (accents), crème (fond)
    ========================================================= */
 
@@ -1611,10 +1611,17 @@ ul {
 
 /* ---------- Pied de page ---------- */
 
+.faq {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
+}
+
 .site-footer {
   padding: 64px 0 28px;
   background: var(--violet-950);
   color: #ddd6fe;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
 }
 
 .brand--light .brand__mark {
@@ -2656,7 +2663,6 @@ ul {
   }
 }
 /* ---------- Boutique : achat rapide ---------- */
-[hidden] { display: none !important; }
 .add-btn { width: auto; height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-weight: 800; cursor: pointer; }
 .qty--card { margin: 0; flex: none; }
 .qty--card button { min-width: 40px; min-height: 40px; }

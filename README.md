@@ -1,4 +1,4 @@
-# Les Délices de Mich — site vitrine
+# Mich Sweet — site vitrine
 
 Site en ligne : https://yannick21-rgb.github.io/les-delices-de-mich/
 

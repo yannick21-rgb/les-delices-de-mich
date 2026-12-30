@@ -3,27 +3,64 @@ document.documentElement.classList.add('js');
 (() => {
   'use strict';
 
+  const BRAND_NAME = 'Mich Sweet';
   const WHATSAPP_NUMBER = '2290167046660';
   const DELIVERY_THRESHOLD = 7500;
-  const STORAGE_KEY = 'delices-de-mich-cart-v1';
+  const STORAGE_KEY = 'mich-sweet-cart-v1';
+  const LEGACY_STORAGE_KEY = 'delices-de-mich-cart-v1';
+  const MAX_QTY = 99;
+  const MAX_GUESTS = 1000;
+  const SAFE_HASH_RE = /^#[a-zA-Z0-9_-]+$/;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const PRODUCTS = {
-    'chips-banane': { name: 'Chips de banane', price: 2500, weight: 'Sachet 250 g', thumb: 'banane', image: 'assets/images/banana-chips.webp' },
-    'petits-cailloux': { name: 'Petits cailloux', price: 2000, weight: 'Sachet 200 g', thumb: 'cailloux', image: 'assets/images/petits-cailloux.webp' },
-    'patate-douce': { name: 'Chips patate douce', price: 2500, weight: 'Sachet 250 g', thumb: 'patate-douce', image: 'assets/images/patate-douce.webp' },
-    'chips-mais': { name: 'Chips maïs', price: 2000, weight: 'Sachet 200 g', thumb: 'chips-mais', image: 'assets/images/chips-mais.webp' },
-    'chips-plantain': { name: 'Chips plantain', price: 2500, weight: 'Sachet 250 g', thumb: 'chips-plantain', image: 'assets/images/chips-plantain.webp' },
-    'melange': { name: 'Mélange festif', price: 3500, weight: 'Sachet 500 g', thumb: 'melange', image: 'assets/images/melange.webp' }
-  };
+  const PRODUCTS = Object.freeze({
+    'chips-banane': Object.freeze({ name: 'Chips de banane', price: 2500, weight: 'Sachet 250 g', thumb: 'banane', image: 'assets/images/banana-chips.webp' }),
+    'petits-cailloux': Object.freeze({ name: 'Petits cailloux', price: 2000, weight: 'Sachet 200 g', thumb: 'cailloux', image: 'assets/images/petits-cailloux.webp' }),
+    'patate-douce': Object.freeze({ name: 'Chips patate douce', price: 2500, weight: 'Sachet 250 g', thumb: 'patate-douce', image: 'assets/images/patate-douce.webp' }),
+    'chips-mais': Object.freeze({ name: 'Chips maïs', price: 2000, weight: 'Sachet 200 g', thumb: 'chips-mais', image: 'assets/images/chips-mais.webp' }),
+    'chips-plantain': Object.freeze({ name: 'Chips plantain', price: 2500, weight: 'Sachet 250 g', thumb: 'chips-plantain', image: 'assets/images/chips-plantain.webp' }),
+    'melange': Object.freeze({ name: 'Mélange festif', price: 3500, weight: 'Sachet 500 g', thumb: 'melange', image: 'assets/images/melange.webp' })
+  });
+
+  const hasProduct = (id) => typeof id === 'string' && Object.prototype.hasOwnProperty.call(PRODUCTS, id);
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-  const money = (value) => `${new Intl.NumberFormat('fr-FR').format(value)} FCFA`;
+  const numberFormatter = new Intl.NumberFormat('fr-FR');
+  const money = (value) => `${numberFormatter.format(value)} FCFA`;
 
-  const ICON_PLUS = '<svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>';
-  const ICON_CHECK = '<svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>';
+  const sanitizeText = (value, maxLength) =>
+    String(value ?? '')
+      .replace(/[\u0000-\u001F\u007F]/g, ' ')
+      .trim()
+      .slice(0, maxLength);
+
+  const clampGuests = (value) => Math.min(MAX_GUESTS, Math.max(1, Math.floor(Number(value) || 1)));
+
+  function openWhatsApp(message) {
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  function createSvgIcon(symbolId) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'icon');
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', `#${symbolId}`);
+    svg.appendChild(use);
+    return svg;
+  }
+
+  function createQtyButton(action, id, label, text) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset[action] = id;
+    button.setAttribute('aria-label', label);
+    button.textContent = text;
+    return button;
+  }
 
   const cart = loadCart();
 
@@ -37,27 +74,63 @@ document.documentElement.classList.add('js');
   const deliveryText = $('#deliveryText');
   const deliveryBar = $('#deliveryBar');
   const checkoutForm = $('#checkoutForm');
+  const checkoutBtn = $('#checkoutBtn');
+  const cartBar = $('#cartBar');
+  const cartBarInfo = $('#cartBarInfo');
   const toast = $('#toast');
   const toastText = $('#toastText');
+  const productGrid = $('#productGrid');
+  const productCardFeet = $$('.product-card__foot', productGrid);
+  const productCards = $$('.product-card', productGrid);
+
+  const cardControls = productCardFeet.map((foot) => {
+    const add = $('[data-product]', foot);
+    const id = add.dataset.product;
+    let stepper = $('.qty', foot);
+    if (!stepper) {
+      stepper = document.createElement('div');
+      stepper.className = 'qty qty--card';
+      const decBtn = createQtyButton('dec', id, 'Retirer un sachet', '−');
+      const qtySpan = document.createElement('span');
+      const incBtn = createQtyButton('inc', id, 'Ajouter un sachet', '+');
+      stepper.append(decBtn, qtySpan, incBtn);
+      foot.append(stepper);
+    }
+    return { id, add, stepper, qtySpan: $('span', stepper) };
+  });
 
   let toastTimer;
 
+  function parseCartRaw(raw) {
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.items)) return null;
+
+    const merged = new Map();
+    for (const item of parsed.items) {
+      if (!item || !hasProduct(item.id) || !Number.isFinite(item.qty) || item.qty <= 0) continue;
+      const qty = Math.min(MAX_QTY, Math.max(1, Math.floor(item.qty)));
+      merged.set(item.id, Math.min(MAX_QTY, (merged.get(item.id) || 0) + qty));
+    }
+
+    return { items: Array.from(merged, ([id, qty]) => ({ id, qty })) };
+  }
+
   function loadCart() {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return { items: [] };
+      const current = parseCartRaw(window.localStorage.getItem(STORAGE_KEY));
+      if (current) return current;
 
-      const parsed = JSON.parse(raw);
-      if (!parsed || !Array.isArray(parsed.items)) return { items: [] };
-
-      const items = parsed.items
-        .filter((item) => item && PRODUCTS[item.id] && Number.isFinite(item.qty) && item.qty > 0)
-        .map((item) => ({
-          id: item.id,
-          qty: Math.min(99, Math.max(1, Math.floor(item.qty)))
-        }));
-
-      return { items };
+      const legacyRaw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (legacyRaw) {
+        const migrated = parseCartRaw(legacyRaw);
+        window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+        if (migrated) {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+          return migrated;
+        }
+      }
+      return { items: [] };
     } catch (error) {
       return { items: [] };
     }
@@ -76,9 +149,16 @@ document.documentElement.classList.add('js');
   }
 
   function bumpCart() {
+    if (reduceMotion) return;
+    if (typeof cartCount.animate === 'function') {
+      cartCount.animate(
+        [{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }],
+        { duration: 400, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+      );
+      return;
+    }
     cartCount.classList.remove('is-bump');
-    void cartCount.offsetWidth;
-    cartCount.classList.add('is-bump');
+    window.requestAnimationFrame(() => cartCount.classList.add('is-bump'));
   }
 
   function showToast(message) {
@@ -90,98 +170,133 @@ document.documentElement.classList.add('js');
     }, 2600);
   }
 
-  function cartItemHTML(item) {
+  function createCartItemElement(item) {
     const product = PRODUCTS[item.id];
 
-    return `
-      <div class="cart-item">
-        <div class="cart-item__thumb cart-item__thumb--${product.thumb}" aria-hidden="true">
-          <img src="${product.image}" alt="" width="58" height="58">
-        </div>
-        <div class="cart-item__main">
-          <div class="cart-item__top">
-            <strong>${product.name}</strong>
-            <button type="button" class="cart-item__remove" data-remove="${item.id}" aria-label="Retirer ${product.name} du panier">
-              <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
-            </button>
-          </div>
-          <span>${product.weight}</span>
-          <div class="qty">
-            <button type="button" data-dec="${item.id}" aria-label="Retirer un ${product.name}">−</button>
-            <span>${item.qty}</span>
-            <button type="button" data-inc="${item.id}" aria-label="Ajouter un ${product.name}">+</button>
-          </div>
-        </div>
-        <div class="cart-item__price">${money(item.qty * product.price)}</div>
-      </div>
-    `;
+    const row = document.createElement('div');
+    row.className = 'cart-item';
+
+    const thumb = document.createElement('div');
+    thumb.className = `cart-item__thumb cart-item__thumb--${product.thumb}`;
+    thumb.setAttribute('aria-hidden', 'true');
+    const img = document.createElement('img');
+    img.src = product.image;
+    img.alt = '';
+    img.width = 58;
+    img.height = 58;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    thumb.appendChild(img);
+
+    const main = document.createElement('div');
+    main.className = 'cart-item__main';
+
+    const top = document.createElement('div');
+    top.className = 'cart-item__top';
+    const title = document.createElement('strong');
+    title.textContent = product.name;
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'cart-item__remove';
+    removeBtn.dataset.remove = item.id;
+    removeBtn.setAttribute('aria-label', `Retirer ${product.name} du panier`);
+    removeBtn.appendChild(createSvgIcon('icon-close'));
+    top.append(title, removeBtn);
+
+    const weight = document.createElement('span');
+    weight.textContent = product.weight;
+
+    const qty = document.createElement('div');
+    qty.className = 'qty';
+    const qtyValue = document.createElement('span');
+    qtyValue.textContent = String(item.qty);
+    qty.append(
+      createQtyButton('dec', item.id, `Retirer un ${product.name}`, '−'),
+      qtyValue,
+      createQtyButton('inc', item.id, `Ajouter un ${product.name}`, '+')
+    );
+
+    main.append(top, weight, qty);
+
+    const price = document.createElement('div');
+    price.className = 'cart-item__price';
+    price.textContent = money(item.qty * product.price);
+
+    row.append(thumb, main, price);
+    return row;
   }
 
   // Synchronise les cartes produits et la barre panier.
-  function syncCards(count) {
-    $$('#productGrid .product-card__foot').forEach((foot) => {
-      let stepper = $('.qty', foot);
-      if (!stepper) {
-        stepper = document.createElement('div');
-        stepper.className = 'qty qty--card';
-        foot.append(stepper);
-      }
-      const add = $('[data-product]', foot);
-      const id = add.dataset.product;
-      const item = cart.items.find((entry) => entry.id === id);
-      add.hidden = Boolean(item);
-      stepper.hidden = !item;
-      stepper.innerHTML = item
-        ? `<button type="button" data-dec="${id}" aria-label="Retirer un sachet">−</button><span>${item.qty}</span><button type="button" data-inc="${id}" aria-label="Ajouter un sachet">+</button>`
-        : '';
-    });
-    $('#cartBar').hidden = count === 0;
-    $('#cartBarInfo').textContent = `${count} sachet${count > 1 ? 's' : ''} · ${money(cartTotalValue())}`;
+  function syncCards(count, total, qtyMap) {
+    for (const control of cardControls) {
+      const qty = qtyMap.get(control.id) || 0;
+      const inCart = qty > 0;
+      control.add.hidden = inCart;
+      control.stepper.hidden = !inCart;
+      if (inCart) control.qtySpan.textContent = String(qty);
+    }
+
+    cartBar.hidden = count === 0;
+    cartBarInfo.textContent = `${count} sachet${count > 1 ? 's' : ''} · ${money(total)}`;
     document.body.classList.toggle('has-items', count > 0);
   }
 
   function renderCart() {
-    const count = cart.items.reduce((sum, item) => sum + item.qty, 0);
+    const qtyMap = new Map();
+    let count = 0;
+    let total = 0;
+
+    for (const item of cart.items) {
+      qtyMap.set(item.id, item.qty);
+      count += item.qty;
+      total += item.qty * PRODUCTS[item.id].price;
+    }
+
     const isEmpty = cart.items.length === 0;
 
     cartCount.textContent = String(count);
-    syncCards(count);
-    saveCart(); // aussi quand le panier est vidé
+    syncCards(count, total, qtyMap);
+    saveCart();
     cartEmpty.hidden = !isEmpty;
     cartList.hidden = isEmpty;
     cartFoot.hidden = isEmpty;
 
     if (isEmpty) {
-      cartList.innerHTML = '';
+      cartList.replaceChildren();
       cartTotal.textContent = '0 FCFA';
       cartDelivery.hidden = true;
-      checkoutForm.querySelector('#checkoutBtn').disabled = true;
+      checkoutBtn.disabled = true;
       return;
     }
 
-    cartList.innerHTML = cart.items.map(cartItemHTML).join('');
-    cartTotal.textContent = money(cartTotalValue());
-    checkoutForm.querySelector('#checkoutBtn').disabled = false;
+    const fragment = document.createDocumentFragment();
+    for (const item of cart.items) {
+      fragment.appendChild(createCartItemElement(item));
+    }
+    cartList.replaceChildren(fragment);
 
-    if (cartTotalValue() >= DELIVERY_THRESHOLD) {
+    cartTotal.textContent = money(total);
+    checkoutBtn.disabled = false;
+
+    if (total >= DELIVERY_THRESHOLD) {
       deliveryText.textContent = 'Livraison offerte';
       deliveryBar.style.width = '100%';
     } else {
-      const remaining = DELIVERY_THRESHOLD - cartTotalValue();
+      const remaining = DELIVERY_THRESHOLD - total;
       deliveryText.textContent = `Il vous reste ${money(remaining)} pour la livraison offerte`;
-      deliveryBar.style.width = `${Math.min(100, (cartTotalValue() / DELIVERY_THRESHOLD) * 100)}%`;
+      deliveryBar.style.width = `${Math.min(100, (total / DELIVERY_THRESHOLD) * 100)}%`;
     }
 
     cartDelivery.hidden = false;
   }
 
   function addToCart(id) {
+    if (!hasProduct(id)) return;
     const product = PRODUCTS[id];
-    if (!product) return;
 
     const existing = cart.items.find((item) => item.id === id);
     if (existing) {
-      existing.qty = Math.min(99, existing.qty + 1);
+      existing.qty = Math.min(MAX_QTY, existing.qty + 1);
     } else {
       cart.items.push({ id, qty: 1 });
     }
@@ -192,10 +307,11 @@ document.documentElement.classList.add('js');
   }
 
   function changeQuantity(id, delta) {
+    if (!hasProduct(id)) return;
     const item = cart.items.find((entry) => entry.id === id);
     if (!item) return;
 
-    item.qty += delta;
+    item.qty = Math.min(MAX_QTY, item.qty + delta);
     if (item.qty <= 0) {
       cart.items = cart.items.filter((entry) => entry.id !== id);
     }
@@ -204,10 +320,11 @@ document.documentElement.classList.add('js');
   }
 
   function removeFromCart(id) {
+    if (!hasProduct(id)) return;
     const product = PRODUCTS[id];
     cart.items = cart.items.filter((entry) => entry.id !== id);
     renderCart();
-    if (product) showToast(`${product.name} retiré du panier`);
+    showToast(`${product.name} retiré du panier`);
   }
 
   function buildOrderMessage({ name, phone, address }) {
@@ -216,7 +333,7 @@ document.documentElement.classList.add('js');
     );
 
     return [
-      'Bonjour Les Délices de Mich !',
+      `Bonjour ${BRAND_NAME} !`,
       'Je souhaite commander :',
       ...lines,
       `Total : ${money(cartTotalValue())}`,
@@ -289,20 +406,19 @@ document.documentElement.classList.add('js');
     if (!cart.items.length) return;
     if (!checkoutForm.reportValidity()) return;
 
-    const name = $('#cartName').value.trim();
-    const phone = $('#cartPhone').value.trim();
-    const address = $('#cartAddress').value.trim();
+    const name = sanitizeText($('#cartName').value, 80);
+    const phone = sanitizeText($('#cartPhone').value, 25);
+    const address = sanitizeText($('#cartAddress').value, 180);
 
-    const message = buildOrderMessage({ name, phone, address });
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    if (!name || !phone) return;
 
-    window.open(url, '_blank');
+    openWhatsApp(buildOrderMessage({ name, phone, address }));
     showToast('Votre commande est prête sur WhatsApp !');
   });
 
   /* ---------- Bouton d'ajout ---------- */
 
-  $('#productGrid').addEventListener('click', (event) => {
+  productGrid.addEventListener('click', (event) => {
     const add = event.target.closest('[data-product]');
     const inc = event.target.closest('[data-inc]');
     const dec = event.target.closest('[data-dec]');
@@ -311,18 +427,21 @@ document.documentElement.classList.add('js');
     else if (dec) changeQuantity(dec.dataset.dec, -1);
   });
 
-  $('#cartBar').addEventListener('click', openCart);
+  cartBar.addEventListener('click', openCart);
 
   // Estimation : un sachet de 250 g pour environ 5 invités.
   const guests = $('#guests');
-  const sachets = () => Math.ceil(Math.min(1000, Math.max(1, Number(guests.value) || 1)) / 5);
+  const calcResult = $('#calcResult');
+  const sachets = (guestCount) => Math.ceil(guestCount / 5);
   const updateCalc = () => {
-    $('#calcResult').textContent = `Prévoyez environ ${sachets()} sachet${sachets() > 1 ? 's' : ''} de 250 g.`;
+    const count = sachets(clampGuests(guests.value));
+    calcResult.textContent = `Prévoyez environ ${count} sachet${count > 1 ? 's' : ''} de 250 g.`;
   };
   guests.addEventListener('input', updateCalc);
   $('#calcBtn').addEventListener('click', () => {
-    const message = `Bonjour Les Délices de Mich ! J’attends ${guests.value} invités, je souhaite un devis pour environ ${sachets()} sachets.`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+    const guestCount = clampGuests(guests.value);
+    const count = sachets(guestCount);
+    openWhatsApp(`Bonjour ${BRAND_NAME} ! J’attends ${guestCount} invités, je souhaite un devis pour environ ${count} sachet${count > 1 ? 's' : ''}.`);
   });
   updateCalc();
 
@@ -340,7 +459,7 @@ document.documentElement.classList.add('js');
 
       const filter = button.dataset.filter;
 
-      $$('.product-card').forEach((card) => {
+      productCards.forEach((card) => {
         const shouldShow = filter === 'all' || card.dataset.category === filter;
 
         if (!shouldShow) {
@@ -391,9 +510,9 @@ document.documentElement.classList.add('js');
 
     link.addEventListener('click', (event) => {
       const id = link.getAttribute('href');
-      if (!id || id === '#') return;
+      if (!id || !SAFE_HASH_RE.test(id)) return;
 
-      const target = document.querySelector(id);
+      const target = document.getElementById(id.slice(1));
       if (!target) return;
 
       event.preventDefault();
@@ -405,7 +524,7 @@ document.documentElement.classList.add('js');
 
   window.addEventListener('resize', () => {
     if (window.innerWidth > 900) setMenu(false);
-  });
+  }, { passive: true });
 
   /* ---------- En-tête au défilement ---------- */
 
@@ -417,12 +536,32 @@ document.documentElement.classList.add('js');
 
   /* ---------- Apparition au défilement ---------- */
 
-  const revealElements = $$('.reveal');
+  const pendingReveal = new Set($$('.reveal'));
 
-  function revealIfVisible(element) {
-    const rect = element.getBoundingClientRect();
-    const isInView = rect.top < window.innerHeight - 80 && rect.bottom > 0;
-    if (isInView) element.classList.add('is-visible');
+  function cleanupRevealListeners() {
+    window.removeEventListener('scroll', onRevealCheck);
+    window.removeEventListener('resize', onRevealCheck);
+  }
+
+  function revealElement(element) {
+    element.classList.add('is-visible');
+    pendingReveal.delete(element);
+    if (pendingReveal.size === 0) cleanupRevealListeners();
+  }
+
+  let revealRaf = 0;
+  function onRevealCheck() {
+    if (revealRaf || pendingReveal.size === 0) return;
+    revealRaf = window.requestAnimationFrame(() => {
+      revealRaf = 0;
+      const threshold = window.innerHeight - 80;
+      pendingReveal.forEach((element) => {
+        const rect = element.getBoundingClientRect();
+        if (rect.top < threshold && rect.bottom > 0) {
+          revealElement(element);
+        }
+      });
+    });
   }
 
   if (!reduceMotion && 'IntersectionObserver' in window) {
@@ -430,7 +569,7 @@ document.documentElement.classList.add('js');
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
+            revealElement(entry.target);
             observer.unobserve(entry.target);
           }
         });
@@ -438,21 +577,13 @@ document.documentElement.classList.add('js');
       { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
     );
 
-    revealElements.forEach((element) => observer.observe(element));
+    pendingReveal.forEach((element) => observer.observe(element));
+    window.addEventListener('scroll', onRevealCheck, { passive: true });
+    window.addEventListener('resize', onRevealCheck, { passive: true });
+    onRevealCheck();
   } else {
-    revealElements.forEach((element) => element.classList.add('is-visible'));
+    pendingReveal.forEach((element) => revealElement(element));
   }
-
-  /* Filet de sécurité : si l'observateur ne déclenche pas, le défilement le fait. */
-  window.addEventListener('scroll', () => {
-    revealElements.forEach(revealIfVisible);
-  }, { passive: true });
-
-  window.addEventListener('resize', () => {
-    revealElements.forEach(revealIfVisible);
-  });
-
-  revealElements.forEach(revealIfVisible);
 
   /* ---------- Petit mouvement 3D dans l'héros ---------- */
 
@@ -461,11 +592,12 @@ document.documentElement.classList.add('js');
   const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   if (hero && heroStage && canHover && !reduceMotion) {
-    let frame;
+    let frame = 0;
 
     hero.addEventListener('pointermove', (event) => {
-      window.cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
         const bounds = hero.getBoundingClientRect();
         const x = (event.clientX - bounds.left) / bounds.width - 0.5;
         const y = (event.clientY - bounds.top) / bounds.height - 0.5;
@@ -485,9 +617,8 @@ document.documentElement.classList.add('js');
 
   $$('[data-plan-message]').forEach((button) => {
     button.addEventListener('click', () => {
-      const message = `Bonjour Les Délices de Mich ! ${button.dataset.planMessage}`;
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank');
+      const planMessage = sanitizeText(button.dataset.planMessage, 240);
+      openWhatsApp(`Bonjour ${BRAND_NAME} ! ${planMessage}`);
     });
   });
 
